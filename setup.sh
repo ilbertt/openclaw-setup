@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 UPGRADE_DONE_FILE="/etc/openclaw-setup-upgraded"
 
 if [ ! -f "$UPGRADE_DONE_FILE" ]; then
@@ -13,7 +15,8 @@ fi
 # Install Node.js
 sudo apt install unzip -y
 curl -fsSL https://fnm.vercel.app/install | bash
-source /home/ubuntu/.bashrc
+export PATH="/home/ubuntu/.local/share/fnm:$PATH"
+eval "$(fnm env --shell bash)"
 fnm install 24
 fnm default 24
 
