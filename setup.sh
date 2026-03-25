@@ -7,6 +7,7 @@ if [ ! -f "$UPGRADE_DONE_FILE" ]; then
     sudo apt upgrade -y
     sudo touch "$UPGRADE_DONE_FILE"
     sudo reboot
+    exit 0
 fi
 
 # Install Node.js
