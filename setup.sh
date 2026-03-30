@@ -8,6 +8,8 @@ if [ ! -f "$UPGRADE_DONE_FILE" ]; then
     sudo apt update
     sudo apt upgrade -y
     sudo touch "$UPGRADE_DONE_FILE"
+    # Sleep to allow the streaming output to finish
+    sleep 5
     sudo reboot
     exit 0
 fi
